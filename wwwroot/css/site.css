@@ -1,0 +1,4 @@
+body{background:#10131f}h1{font-family:Georgia,serif}
+.poster{aspect-ratio:2/3;object-fit:cover;width:100%}
+.card{transition:transform .2s}.card:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}

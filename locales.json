@@ -1,0 +1,123 @@
+{
+ "en_US": {
+  "name": "English (US)",
+  "genres": [
+   "Drama",
+   "Comedy",
+   "Action",
+   "Family",
+   "Thriller",
+   "Sci-Fi"
+  ],
+  "adjectives": [
+   "Silent",
+   "Last",
+   "Broken",
+   "Golden",
+   "Hidden",
+   "Electric",
+   "Distant",
+   "Restless",
+   "Paper",
+   "Midnight"
+  ],
+  "nouns": [
+   "Harbor",
+   "Signal",
+   "Summer",
+   "Orchard",
+   "Promise",
+   "Engine",
+   "Winter",
+   "River",
+   "Letter",
+   "Horizon"
+  ],
+  "title": "The {0} {1}",
+  "openings": [
+   "After years apart, two sisters return home.",
+   "A night courier opens the wrong package.",
+   "A small town wakes up without electricity.",
+   "A retired pilot receives an old map.",
+   "Two rivals are stuck with the same job."
+  ],
+  "endings": [
+   "Old secrets soon surface.",
+   "Time is running out.",
+   "Nothing goes as planned.",
+   "They must learn to trust each other.",
+   "The truth changes everything."
+  ],
+  "reviews": [
+   "A moving, confident film.",
+   "The cast carries a thin story.",
+   "I would watch it again.",
+   "None of it made sense to me.",
+   "Beautiful to look at, slow to start."
+  ],
+  "outlets": [
+   "Daily Screen",
+   "The Reel Post",
+   "Film Weekly",
+   "Northside Gazette"
+  ],
+  "tagline": "THIS FALL"
+ },
+ "es": {
+  "name": "Español",
+  "genres": [
+   "Drama",
+   "Comedia",
+   "Acción",
+   "Familiar",
+   "Suspense",
+   "Ciencia ficción"
+  ],
+  "adjectives": [
+   "Silenciosa",
+   "Última",
+   "Perdida",
+   "Dorada",
+   "Secreta",
+   "Eléctrica",
+   "Lejana",
+   "Rota"
+  ],
+  "nouns": [
+   "Promesa",
+   "Ciudad",
+   "Carta",
+   "Frontera",
+   "Noche",
+   "Señal",
+   "Estrella",
+   "Orilla"
+  ],
+  "title": "La {1} {0}",
+  "openings": [
+   "Tras años separadas, dos hermanas vuelven a casa.",
+   "Un mensajero nocturno abre el paquete equivocado.",
+   "Un pequeño pueblo amanece sin electricidad.",
+   "Un piloto jubilado recibe un mapa antiguo."
+  ],
+  "endings": [
+   "Pronto salen a la luz viejos secretos.",
+   "El tiempo se agota.",
+   "Nada sale según lo previsto.",
+   "La verdad lo cambia todo."
+  ],
+  "reviews": [
+   "Una película emotiva y segura.",
+   "El reparto sostiene una historia floja.",
+   "Volvería a verla.",
+   "No entendí nada.",
+   "Bonita, pero lenta al principio."
+  ],
+  "outlets": [
+   "Diario de Cine",
+   "La Butaca",
+   "Revista Fotograma"
+  ],
+  "tagline": "ESTE OTOÑO"
+ }
+}
