@@ -5,7 +5,6 @@ using System.Text.Json.Nodes;
 using MovieShowcase.Models;
 namespace MovieShowcase.Services;
 public record VideoJob(string Status, string? Error = null);
-// Renders one video per movie on demand; the file is a cache so a seed keeps its video
 public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, ILogger<VideoService> log) {
     readonly ConcurrentDictionary<string, VideoJob> _jobs = new();
     string File_(string id) => Path.Combine(env.WebRootPath, "generated", id + ".mp4");
