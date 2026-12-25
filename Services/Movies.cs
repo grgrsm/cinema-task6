@@ -5,6 +5,7 @@ using MovieShowcase.Models;
 namespace MovieShowcase.Services;
 public record LocaleData(string Name, string[] Genres, string[] Adjectives, string[] Nouns, string Title, string[] Openings, string[] Endings, string[] Reviews, string[] Outlets, string Tagline);
 public static class Seeded {
+    // FNV-1a: stable across runs, unlike string.GetHashCode
     public static Random Stream(params object[] key) {
         var hash = 14695981039346656037UL;
         foreach (var b in Encoding.UTF8.GetBytes(string.Join('|', key))) hash = (hash ^ b) * 1099511628211UL;

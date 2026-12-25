@@ -1,11 +1,10 @@
 using MovieShowcase.Models;
 namespace MovieShowcase.Services;
-public class TrailerService(IWebHostEnvironment env, IMovieService movies) {
+public class TrailerService(IWebHostEnvironment env, IMovieService movies, VideoService videos) {
     public object Create(string id, Movie m) {
         var r = Seeded.Stream(id, "trailer");
-        var files = Directory.GetFiles(Path.Combine(env.WebRootPath, "clips"), "*.mp4").Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
-        var clips = Enumerable.Range(0, r.Next(2, 4)).Select(_ => new {
-            src = files.Length > 0 ? "/clips/" + Uri.EscapeDataString(r.Pick(files)!) : null,
+        var clips = Enumerable.Range(0, r.Next(2, 4)).Select(i => new {
+            src = videos.Url(id),
             start = r.NextDouble(), speed = 0.7 + r.NextDouble() * 0.7, zoom = 1 + r.NextDouble() * 0.35, hue = r.Next(360),
             filter = $"hue-rotate({r.Next(-40, 41)}deg) saturate({r.Next(60, 161)}%) contrast({r.Next(90, 131)}%)"
         }).ToArray();

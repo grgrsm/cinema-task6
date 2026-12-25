@@ -42,12 +42,28 @@ const Trailer = (() => {
     return a;
   }
   async function mount(box, id) {
+    const loading = '<div class="text-center py-5" role="status"><div class="spinner-border"></div><p class="mt-2">Loading the trailer. This can take several minutes.</p></div>';
+    const unavailable = () => { box.innerHTML = '<div class="alert alert-secondary" role="alert">The trailer is unavailable</div>'; };
+    box.innerHTML = loading;
+    try {
+      let method = 'POST', job, errors = 0;
+      do {
+        if (job) await new Promise(r => setTimeout(r, 5000));
+        if (!box.isConnected) return;
+        try {
+          const r = await fetch('/api/videos/' + id, { method }); if (!r.ok) throw new Error();
+          job = await r.json(); errors = 0; method = 'GET';
+        } catch (e) { if (++errors > 3) throw e; job = { status: 'generating' }; }
+      } while (job.status === 'generating' || job.status === 'none' && (method = 'POST'));
+      if (job.status !== 'completed') return unavailable();
+    } catch { return unavailable(); }
     box.innerHTML = '<canvas width="640" height="360" class="w-100 rounded"></canvas><button type="button" class="btn btn-warning mt-2" disabled>Play trailer</button>';
     const [canvas, button] = box.children, g = canvas.getContext('2d');
-    const res = await fetch('/api/trailers/' + id); if (!res.ok) { box.textContent = 'Trailer unavailable.'; return; }
+    const res = await fetch('/api/trailers/' + id); if (!res.ok) return unavailable();
     const spec = await res.json(), videos = await Promise.all(spec.clips.map(video));
     const freeze = () => frame(g, { ...spec, captions: Array(3).fill(spec.captions[2]), anims: [0, 0, 0] }, videos, 1.5);
     freeze(); button.disabled = false;
+    if (videos.some(v => !v)) return unavailable();
     button.onclick = () => {
       stopCurrent();
       const audio = music(spec); let current = -1, raf, begin;
