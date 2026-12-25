@@ -55,7 +55,7 @@ const Trailer = (() => {
           job = await r.json(); errors = 0; method = 'GET';
         } catch (e) { if (++errors > 3) throw e; job = { status: 'generating' }; }
       } while (job.status === 'generating' || job.status === 'none' && (method = 'POST'));
-      if (job.status !== 'completed') return unavailable();
+      if (job.status !== 'completed') { console.warn('Trailer failed:', job.error); return unavailable(); }
     } catch { return unavailable(); }
     box.innerHTML = '<canvas width="640" height="360" class="w-100 rounded"></canvas><button type="button" class="btn btn-primary mt-2" disabled>Play trailer</button>';
     const [canvas, button] = box.children, g = canvas.getContext('2d');

@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using MovieShowcase.Models;
 namespace MovieShowcase.Services;
 public record VideoJob(string Status, string? Error = null);
+// Renders one video per movie on demand; the file is a cache so a seed keeps its video
 public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, ILogger<VideoService> log) {
     readonly ConcurrentDictionary<string, VideoJob> _jobs = new();
     string File_(string id) => Path.Combine(env.WebRootPath, "generated", id + ".mp4");
@@ -17,7 +18,7 @@ public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, I
         }
         _ = Task.Run(async () => {
             try { await RenderAsync(id, movie); _jobs.TryRemove(id, out _); }
-            catch (Exception e) { log.LogError(e, "Trailer {Id} failed", id); _jobs[id] = new("failed"); }
+            catch (Exception e) { log.LogError(e, "Trailer {Id} failed", id); _jobs[id] = new("failed", e.Message); }
         });
         return Get(id);
     }
@@ -28,7 +29,11 @@ public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, I
         if (body != null) req.Content = JsonContent.Create(body);
         using var res = await clients.CreateClient().SendAsync(req);
         if (res.StatusCode == HttpStatusCode.PaymentRequired) throw new InvalidOperationException("Not enough Magic Hour credits.");
-        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"{req.RequestUri!.Host} request failed ({(int)res.StatusCode}).");
+        if (!res.IsSuccessStatusCode) {
+            var detail = await res.Content.ReadAsStringAsync();
+            log.LogError("{Host} returned {Status}: {Detail}", req.RequestUri!.Host, (int)res.StatusCode, detail[..Math.Min(detail.Length, 500)]);
+            throw new InvalidOperationException($"{req.RequestUri.Host} request failed ({(int)res.StatusCode}).");
+        }
         return JsonNode.Parse(await res.Content.ReadAsStringAsync())!;
     }
     async Task RenderAsync(string id, Movie m) {
