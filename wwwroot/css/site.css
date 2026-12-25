@@ -1,4 +1,9 @@
-body{background:#10131f}h1{font-family:Georgia,serif}
+body{--bs-body-bg:#F5F5F7;--bs-body-color:#1D1D1F;--bs-emphasis-color:#1D1D1F;--bs-link-color-rgb:0,102,204;--bs-primary-rgb:0,102,204;background:#F5F5F7;color:#1D1D1F}
+.table{--bs-table-bg:transparent;--bs-table-color:#1D1D1F}
+.btn-primary,.btn-outline-primary{--bs-btn-bg:#0066CC;--bs-btn-color:#fff;--bs-btn-border-color:#0066CC;--bs-btn-hover-bg:#0066CC;--bs-btn-hover-border-color:#0066CC;--bs-btn-active-bg:#0066CC;--bs-btn-active-border-color:#0066CC;--bs-btn-disabled-bg:#0066CC;--bs-btn-disabled-border-color:#0066CC}
+.btn-outline-primary{--bs-btn-bg:transparent;--bs-btn-color:#0066CC;--bs-btn-disabled-bg:transparent;--bs-btn-disabled-color:#0066CC}
+.form-range::-webkit-slider-thumb{background:#0066CC}.form-range::-moz-range-thumb{background:#0066CC}
+h1{font-family:Georgia,serif}
 .poster{aspect-ratio:2/3;object-fit:cover;width:100%}
 .card{transition:transform .2s}.card:hover{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}

@@ -57,7 +57,7 @@ const Trailer = (() => {
       } while (job.status === 'generating' || job.status === 'none' && (method = 'POST'));
       if (job.status !== 'completed') return unavailable();
     } catch { return unavailable(); }
-    box.innerHTML = '<canvas width="640" height="360" class="w-100 rounded"></canvas><button type="button" class="btn btn-warning mt-2" disabled>Play trailer</button>';
+    box.innerHTML = '<canvas width="640" height="360" class="w-100 rounded"></canvas><button type="button" class="btn btn-primary mt-2" disabled>Play trailer</button>';
     const [canvas, button] = box.children, g = canvas.getContext('2d');
     const res = await fetch('/api/trailers/' + id); if (!res.ok) return unavailable();
     const spec = await res.json(), videos = await Promise.all(spec.clips.map(video));
