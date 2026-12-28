@@ -22,7 +22,7 @@ public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, I
         });
         return Get(id);
     }
-    static string Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : throw new InvalidOperationException($"{name} is not set.");
+    static string Env(string name) => Environment.GetEnvironmentVariable(name)?.Trim().Trim('"', '\'') is { Length: > 0 } v ? v : throw new InvalidOperationException($"{name} is not set.");
     async Task<JsonNode> SendAsync(HttpMethod method, string url, string header, string value, object? body = null) {
         using var req = new HttpRequestMessage(method, url);
         req.Headers.TryAddWithoutValidation(header, value);
@@ -32,16 +32,16 @@ public class VideoService(IHttpClientFactory clients, IWebHostEnvironment env, I
         if (!res.IsSuccessStatusCode) {
             var detail = await res.Content.ReadAsStringAsync();
             log.LogError("{Host} returned {Status}: {Detail}", req.RequestUri!.Host, (int)res.StatusCode, detail[..Math.Min(detail.Length, 500)]);
-            throw new InvalidOperationException($"{req.RequestUri.Host} request failed ({(int)res.StatusCode}).");
+            throw new InvalidOperationException($"{req.RequestUri.GetLeftPart(UriPartial.Path)} request failed ({(int)res.StatusCode}).");
         }
         return JsonNode.Parse(await res.Content.ReadAsStringAsync())!;
     }
     async Task RenderAsync(string id, Movie m) {
-        var gemini = await SendAsync(HttpMethod.Post, $"{Env("GEMINI_API_URL")}models/{Env("GEMINI_MODEL")}:generateContent", "x-goog-api-key", Env("GEMINI_API_KEY"), new {
+        var gemini = await SendAsync(HttpMethod.Post, $"{Env("GEMINI_API_URL").TrimEnd('/')}/models/{Env("GEMINI_MODEL")}:generateContent", "x-goog-api-key", Env("GEMINI_API_KEY"), new {
             contents = new[] { new { parts = new[] { new { text = $"Write one video prompt under 900 characters for a 5 second cinematic trailer shot: atmosphere, lighting, camera movement, characters. No on-screen text. Return only the prompt.\nTitle: {m.Title}\nGenre: {m.Genre}\nYear: {m.ReleaseYear}\nStory: {m.Synopsis}" } } } },
             generationConfig = new { temperature = 0, seed = Seeded.Stream(id, "prompt").Next() } });
         var prompt = gemini["candidates"]![0]!["content"]!["parts"]![0]!["text"]!.GetValue<string>();
-        var api = Env("MAGIC_HOUR_API_URL"); var auth = "Bearer " + Env("MAGIC_HOUR_API_KEY");
+        var api = Env("MAGIC_HOUR_API_URL").TrimEnd('/') + "/"; var auth = "Bearer " + Env("MAGIC_HOUR_API_KEY");
         var job = await SendAsync(HttpMethod.Post, api + "text-to-video", "Authorization", auth,
             new { end_seconds = 5, aspect_ratio = "16:9", resolution = Env("MAGIC_HOUR_RESOLUTION"), style = new { prompt } });
         for (var i = 0; i < 180; i++) {

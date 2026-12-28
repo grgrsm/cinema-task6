@@ -3,7 +3,7 @@ using System.Text.Json;
 using Bogus;
 using MovieShowcase.Models;
 namespace MovieShowcase.Services;
-public record LocaleData(string Name, string[] Genres, string[] Adjectives, string[] Nouns, string Title, string[] Openings, string[] Endings, string[] Reviews, string[] Outlets, string Tagline);
+public record LocaleData(string Name, string[] Genres, string[] Adjectives, string[] Nouns, string[] Titles, string[] Openings, string[] Endings, string[] Reviews, string[] Outlets, string Tagline);
 public static class Seeded {
     // FNV-1a: stable across runs, unlike string.GetHashCode
     public static Random Stream(params object[] key) {
@@ -29,7 +29,9 @@ public class MovieService(IWebHostEnvironment env) : IMovieService {
         var l = Locales[lang];
         Faker Fake(string purpose) => new(lang) { Random = new Randomizer(Seeded.Stream(seed, number, lang, purpose).Next()) };
         var f = Fake("movie");
-        var title = string.Format(l.Title, f.PickRandom(l.Adjectives), f.PickRandom(l.Nouns));
+        var adjectives = f.PickRandom(l.Adjectives, 2).ToArray();
+        var nouns = f.PickRandom(l.Nouns, 2).ToArray();
+        var title = string.Format(f.PickRandom(l.Titles), adjectives[0], nouns[0], nouns[1], adjectives[1], f.Name.FirstName());
         var genre = f.PickRandom(l.Genres);
         var cast = Enumerable.Range(0, f.Random.Int(1, 4)).Select(_ => f.Name.FullName(f.Person.Gender)).ToArray();
         var director = f.Name.FullName();
